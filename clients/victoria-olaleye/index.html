@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Victoria Olaleye · Analyst</title>
+  <meta name="description" content="Victoria Olaleye, business and data analyst. SQL, Amazon QuickSight and Excel. Turning complex information into clear, simple insight." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --ink: #1d1b22;
+      --muted: #6b6672;
+      --line: #e7e1d8;
+      --accent: #7a3b69;       /* plum */
+      --accent-soft: #f1e4ec;
+      --max: 1040px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #16141a; --surface: #1e1b23; --ink: #f1edf3; --muted: #a59fab;
+        --line: #2e2a35; --accent: #d79ac4; --accent-soft: #2c2130;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #16141a; --surface: #1e1b23; --ink: #f1edf3; --muted: #a59fab;
+      --line: #2e2a35; --accent: #d79ac4; --accent-soft: #2c2130;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--ink);
+      font: 400 17px/1.65 Inter, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    .serif { font-family: Fraunces, Georgia, serif; font-weight: 400; letter-spacing: -0.02em; }
+
+    /* Nav: three links, nothing else */
+    nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .mark { font-family: Fraunces, serif; font-size: 22px; text-decoration: none; }
+    .mark span { color: var(--accent); }
+    nav ul { display: flex; gap: 28px; list-style: none; align-items: center; }
+    nav ul a { text-decoration: none; font-size: 15px; color: var(--muted); transition: color .2s; }
+    nav ul a:hover { color: var(--ink); }
+    .theme { background: none; border: 1px solid var(--line); color: var(--muted); width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 15px; }
+
+    /* Hero */
+    .hero { min-height: calc(100vh - 68px); display: flex; flex-direction: column; justify-content: center; padding: 48px 0 72px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); margin-bottom: 28px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #3fa66b; box-shadow: 0 0 0 4px color-mix(in srgb, #3fa66b 22%, transparent); }
+    .hero h1 { font-size: clamp(48px, 9vw, 104px); line-height: 1; margin-bottom: 28px; }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .lede { font-size: clamp(19px, 2.2vw, 23px); color: var(--muted); max-width: 620px; margin-bottom: 40px; }
+    .lede strong { color: var(--ink); font-weight: 500; }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn { display: inline-block; padding: 13px 24px; border-radius: 999px; text-decoration: none; font-size: 15px; font-weight: 500; transition: transform .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.primary { background: var(--ink); color: var(--bg); }
+    .btn.ghost { border: 1px solid var(--line); }
+    .btn.ghost:hover { background: var(--surface); }
+
+    /* The one visual: a trend line that draws itself, with a single highlighted insight */
+    .chart { margin-top: 64px; position: relative; }
+    .chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+    .chart .grid { stroke: var(--line); stroke-width: 1; }
+    .chart .area { fill: url(#fade); opacity: 0; animation: fadeIn 1s 1.6s forwards; }
+    .chart .trend { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+      stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw 2s .3s ease-out forwards; }
+    .chart .point { fill: var(--bg); stroke: var(--accent); stroke-width: 2.5; opacity: 0; animation: fadeIn .4s 2.1s forwards; }
+    .chart .note { opacity: 0; animation: fadeIn .5s 2.3s forwards; }
+    .chart .note text { fill: var(--ink); font: 500 13px Inter, sans-serif; }
+    .chart .note .sub { fill: var(--muted); font-weight: 400; }
+    .chart .note line { stroke: var(--muted); stroke-dasharray: 3 3; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes fadeIn { to { opacity: 1; } }
+
+    /* Sections */
+    section { padding: 96px 0; border-top: 1px solid var(--line); }
+    .label { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 14px; }
+    h2 { font-size: clamp(34px, 5vw, 48px); line-height: 1.1; margin-bottom: 48px; max-width: 640px; }
+
+    /* About */
+    .about { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+    .about p { color: var(--muted); margin-bottom: 18px; }
+    .about p strong { color: var(--ink); font-weight: 500; }
+    .facts { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    .fact { background: var(--surface); padding: 22px 24px; }
+    .fact small { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+    .fact b { font-weight: 500; }
+
+    /* Experience */
+    .roles { list-style: none; }
+    .role { display: grid; grid-template-columns: 240px 1fr; gap: 32px; padding: 32px 0; border-bottom: 1px solid var(--line); }
+    .role:first-child { padding-top: 0; }
+    .role:last-child { border-bottom: 0; }
+    .org { font-weight: 600; }
+    .where { font-size: 14px; color: var(--muted); }
+    .role h3 { font-size: 22px; margin-bottom: 12px; font-weight: 400; }
+    .tag { display: inline-block; font: 500 12px Inter, sans-serif; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-left: 8px; vertical-align: middle; }
+    .role ul { list-style: none; color: var(--muted); }
+    .role li { position: relative; padding-left: 20px; margin-bottom: 8px; }
+    .role li::before { content: ""; position: absolute; left: 0; top: .72em; width: 8px; height: 1.5px; background: var(--accent); }
+
+    /* Skills */
+    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .skill { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
+    .skill .icon { width: 40px; height: 40px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; margin-bottom: 20px; }
+    .skill h3 { font-size: 22px; font-weight: 400; margin-bottom: 8px; }
+    .skill p { color: var(--muted); font-size: 15px; }
+
+    /* Education + leadership */
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+    .two h3 { font-size: 15px; font-weight: 600; margin-bottom: 20px; color: var(--muted); }
+    .item { padding: 18px 0; border-top: 1px solid var(--line); }
+    .item b { display: block; font-weight: 500; }
+    .item span { color: var(--muted); font-size: 15px; }
+
+    /* Contact */
+    .contact { text-align: center; padding: 120px 0; }
+    .contact h2 { margin: 0 auto 20px; }
+    .contact p { color: var(--muted); margin: 0 auto 36px; max-width: 480px; }
+    .contact .actions { justify-content: center; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 14px; color: var(--muted); }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    /* Gentle reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+      .chart .trend { stroke-dashoffset: 0; }
+      .chart .area, .chart .point, .chart .note, .reveal { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 760px) {
+      body { font-size: 16px; }
+      .wrap { padding: 0 16px; }
+      nav ul { gap: 18px; }
+      nav ul li.hide-sm { display: none; }
+      .about, .two { grid-template-columns: 1fr; gap: 40px; }
+      .role { grid-template-columns: 1fr; gap: 8px; }
+      .skills { grid-template-columns: 1fr; }
+      section { padding: 72px 0; }
+      .chart .note { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="wrap">
+      <a href="#top" class="mark">Victoria<span>.</span></a>
+      <ul>
+        <li class="hide-sm"><a href="#experience">Experience</a></li>
+        <li class="hide-sm"><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><button class="theme" id="theme" aria-label="Toggle dark mode">◐</button></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="top">
+    <!-- HERO: one name, one sentence, one chart. Nothing else competes for attention. -->
+    <header class="hero wrap">
+      <div class="eyebrow"><span class="dot"></span>Open to full-time analyst roles</div>
+      <h1 class="serif">Victoria<br><em>Olaleye</em></h1>
+      <p class="lede">I'm a business analyst who turns <strong>complex data into clear, simple stories</strong>, so the people making decisions can act with confidence.</p>
+      <div class="actions">
+        <a href="#experience" class="btn primary">See my work</a>
+        <!-- TODO: add her résumé as resume.pdf in this folder -->
+        <a href="resume.pdf" class="btn ghost">Download résumé</a>
+      </div>
+
+      <div class="chart" aria-hidden="true">
+        <svg viewBox="0 0 1000 200" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="var(--accent)" stop-opacity=".16" />
+              <stop offset="1" stop-color="var(--accent)" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <line class="grid" x1="0" y1="199" x2="1000" y2="199" />
+          <line class="grid" x1="0" y1="100" x2="1000" y2="100" stroke-dasharray="2 6" />
+          <path class="area" d="M0,160 C80,150 120,170 200,140 S320,150 400,120 S520,135 600,95 S720,80 780,60 S900,45 1000,30 L1000,200 L0,200 Z" />
+          <path class="trend" d="M0,160 C80,150 120,170 200,140 S320,150 400,120 S520,135 600,95 S720,80 780,60 S900,45 1000,30" />
+          <circle class="point" cx="780" cy="60" r="6" />
+          <g class="note">
+            <line x1="780" y1="52" x2="780" y2="8" />
+            <text x="792" y="16">The insight</text>
+            <text x="792" y="34" class="sub">found in the noise</text>
+          </g>
+        </svg>
+      </div>
+    </header>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="wrap about">
+        <div class="reveal">
+          <div class="label">About</div>
+          <h2 class="serif">Numbers are only useful when people understand them.</h2>
+        </div>
+        <div class="reveal">
+          <p>I work at the point where <strong>analytics meets communication</strong>. My background in multimedia journalism taught me how to tell a story; my master's in business analytics taught me how to find one in the data.</p>
+          <p>Today I analyze and validate high-volume compensation data at SelectQuote, supporting forecasting, budgeting and variance analysis, and I'm looking for my next full-time analyst role.</p>
+          <div class="facts">
+            <div class="fact"><small>Currently</small><b>Business Operations Analyst, SelectQuote</b></div>
+            <div class="fact"><small>Education</small><b>MSc Information &amp; Business Analytics</b></div>
+            <div class="fact"><small>Based in</small><b>Kansas City area</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="wrap">
+        <div class="reveal">
+          <div class="label">Experience</div>
+          <h2 class="serif">Where I've put data to work.</h2>
+        </div>
+        <ul class="roles">
+          <li class="role reveal">
+            <div><div class="org">SelectQuote Insurance Services</div><div class="where">Overland Park, Kansas</div></div>
+            <div>
+              <h3 class="serif">Accelerated Business Operations Analyst <span class="tag">Current</span></h3>
+              <ul>
+                <li>Analyze and validate high-volume compensation data for accuracy and compliance with financial guidelines.</li>
+                <li>Perform trend and variance analysis to surface inconsistencies and identify the key drivers of compensation.</li>
+                <li>Support monthly forecasting and budget processes.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="role reveal">
+            <div><div class="org">SelectQuote Insurance Services</div><div class="where">Overland Park, Kansas</div></div>
+            <div>
+              <h3 class="serif">Business Operations Analyst Intern</h3>
+              <ul>
+                <li>Built an interactive dashboard comparing key metrics, improving performance tracking.</li>
+                <li>Extracted data with SQL and delivered bi-monthly Excel reports with analysis and visualization.</li>
+                <li>Projected quarterly costs from historical data to support financial planning.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="role reveal">
+            <div><div class="org">Park University</div><div class="where">Parkville, Missouri</div></div>
+            <div>
+              <h3 class="serif">Business School Graduate Assistant</h3>
+              <ul>
+                <li>Reviewed, edited and prepared academic manuscripts for peer-reviewed journal submission with a faculty supervisor.</li>
+                <li>Ensured formatting and compliance with submission guidelines, improving acceptance readiness.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="role reveal">
+            <div><div class="org">Park University</div><div class="where">Parkville, Missouri</div></div>
+            <div>
+              <h3 class="serif">Technical Support Analyst</h3>
+              <ul>
+                <li>Analyzed and resolved user requests online and by phone.</li>
+                <li>Documented issues and resolutions for accurate tracking and efficient follow-up.</li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="wrap">
+        <div class="reveal">
+          <div class="label">Toolkit</div>
+          <h2 class="serif">Three tools, used well.</h2>
+        </div>
+        <div class="skills">
+          <div class="skill reveal">
+            <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+            <h3 class="serif">SQL</h3>
+            <p>Extracting, joining and shaping data straight from the source.</p>
+          </div>
+          <div class="skill reveal">
+            <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+            <h3 class="serif">Amazon QuickSight</h3>
+            <p>Interactive dashboards that make performance easy to track.</p>
+          </div>
+          <div class="skill reveal">
+            <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></div>
+            <h3 class="serif">Microsoft Excel</h3>
+            <p>Forecasts, variance analysis and reports people actually read.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION + LEADERSHIP -->
+    <section id="education">
+      <div class="wrap">
+        <div class="reveal">
+          <div class="label">Background</div>
+          <h2 class="serif">Education &amp; community.</h2>
+        </div>
+        <div class="two">
+          <div class="reveal">
+            <h3>Education</h3>
+            <div class="item"><b>MSc Information and Business Analytics</b><span>Park University</span></div>
+            <div class="item"><b>BA Multimedia Journalism and Public Relations</b><span>Park University</span></div>
+          </div>
+          <div class="reveal">
+            <h3>Leadership</h3>
+            <div class="item"><b>Executive Member</b><span>Student Activities Board</span></div>
+            <div class="item"><b>Resident &amp; Conference Assistant</b><span>Park University</span></div>
+            <div class="item"><b>First-Year Experience Mentor</b><span>Park University</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+      <div class="wrap reveal">
+        <div class="label">Contact</div>
+        <h2 class="serif">Let's make your data make sense.</h2>
+        <p>I'm open to full-time analyst roles. The fastest way to reach me is email.</p>
+        <div class="actions">
+          <!-- TODO: replace with Victoria's real email and LinkedIn URL -->
+          <a href="mailto:you@example.com" class="btn primary">Email me</a>
+          <a href="https://www.linkedin.com/" class="btn ghost" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year"></span> Victoria Olaleye</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme toggle (remembers choice when storage is available)
+    const root = document.documentElement;
+    try { const t = localStorage.getItem('vo-theme'); if (t) root.dataset.theme = t; } catch (e) {}
+    document.getElementById('theme').addEventListener('click', () => {
+      const dark = root.dataset.theme
+        ? root.dataset.theme === 'dark'
+        : matchMedia('(prefers-color-scheme: dark)').matches;
+      root.dataset.theme = dark ? 'light' : 'dark';
+      try { localStorage.setItem('vo-theme', root.dataset.theme); } catch (e) {}
+    });
+
+    // Reveal sections as they scroll into view
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
