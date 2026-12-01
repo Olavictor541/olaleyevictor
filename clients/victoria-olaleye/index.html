@@ -52,35 +52,38 @@
     nav ul a:hover { color: var(--ink); }
     .theme { background: none; border: 1px solid var(--line); color: var(--muted); width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 15px; }
 
-    /* Hero */
-    .hero { min-height: calc(100vh - 68px); display: flex; flex-direction: column; justify-content: center; padding: 48px 0 72px; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); margin-bottom: 28px; }
+    /* Hero: full-screen soft gradient, drifting "data points" that connect, one centred greeting */
+    .hero {
+      position: relative; overflow: hidden; isolation: isolate;
+      min-height: calc(100svh - 68px); display: grid; place-items: center; text-align: center;
+      padding: 64px 16px 96px;
+      background: linear-gradient(135deg, var(--g1) 0%, var(--g2) 50%, var(--g3) 100%);
+      background-size: 200% 200%; animation: drift 24s ease-in-out infinite alternate;
+    }
+    :root { --g1: #ead8e6; --g2: #f3e3dc; --g3: #f8eedd; --dots: 122, 59, 105; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --g1: #2a1a2b; --g2: #241b2a; --g3: #1d1a26; --dots: 215, 154, 196; } }
+    :root[data-theme="dark"] { --g1: #2a1a2b; --g2: #241b2a; --g3: #1d1a26; --dots: 215, 154, 196; }
+    @keyframes drift { from { background-position: 0% 30%; } to { background-position: 100% 70%; } }
+    #dots { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+    .hero-inner { max-width: 900px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); margin-bottom: 32px;
+      background: color-mix(in srgb, var(--bg) 70%, transparent); padding: 7px 14px; border-radius: 999px; backdrop-filter: blur(6px); }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: #3fa66b; box-shadow: 0 0 0 4px color-mix(in srgb, #3fa66b 22%, transparent); }
-    .hero h1 { font-size: clamp(48px, 9vw, 104px); line-height: 1; margin-bottom: 28px; }
+    .hi { font-size: clamp(20px, 2.4vw, 26px); color: var(--muted); margin-bottom: 6px; }
+    .hero h1 { font-size: clamp(52px, 10vw, 112px); line-height: 1; margin-bottom: 28px; }
     .hero h1 em { font-style: italic; color: var(--accent); }
-    .lede { font-size: clamp(19px, 2.2vw, 23px); color: var(--muted); max-width: 620px; margin-bottom: 40px; }
-    .lede strong { color: var(--ink); font-weight: 500; }
+    .rotator { font-size: clamp(22px, 3vw, 32px); min-height: 1.3em; margin-bottom: 44px; color: var(--ink); }
+    .rotator .word { color: var(--accent); font-style: italic; display: inline-block; transition: opacity .45s ease, transform .45s ease; }
+    .rotator .word.out { opacity: 0; transform: translateY(10px); }
+    .hero .actions { justify-content: center; }
+    .scroll-cue { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); color: var(--muted); animation: bob 2.4s ease-in-out infinite; }
+    @keyframes bob { 50% { transform: translate(-50%, 6px); } }
     .actions { display: flex; flex-wrap: wrap; gap: 14px; }
     .btn { display: inline-block; padding: 13px 24px; border-radius: 999px; text-decoration: none; font-size: 15px; font-weight: 500; transition: transform .2s, background .2s; }
     .btn:hover { transform: translateY(-2px); }
     .btn.primary { background: var(--ink); color: var(--bg); }
-    .btn.ghost { border: 1px solid var(--line); }
+    .btn.ghost { border: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 60%, transparent); }
     .btn.ghost:hover { background: var(--surface); }
-
-    /* The one visual: a trend line that draws itself, with a single highlighted insight */
-    .chart { margin-top: 64px; position: relative; }
-    .chart svg { width: 100%; height: auto; display: block; overflow: visible; }
-    .chart .grid { stroke: var(--line); stroke-width: 1; }
-    .chart .area { fill: url(#fade); opacity: 0; animation: fadeIn 1s 1.6s forwards; }
-    .chart .trend { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
-      stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw 2s .3s ease-out forwards; }
-    .chart .point { fill: var(--bg); stroke: var(--accent); stroke-width: 2.5; opacity: 0; animation: fadeIn .4s 2.1s forwards; }
-    .chart .note { opacity: 0; animation: fadeIn .5s 2.3s forwards; }
-    .chart .note text { fill: var(--ink); font: 500 13px Inter, sans-serif; }
-    .chart .note .sub { fill: var(--muted); font-weight: 400; }
-    .chart .note line { stroke: var(--muted); stroke-dasharray: 3 3; }
-    @keyframes draw { to { stroke-dashoffset: 0; } }
-    @keyframes fadeIn { to { opacity: 1; } }
 
     /* Sections */
     section { padding: 96px 0; border-top: 1px solid var(--line); }
@@ -137,8 +140,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; }
-      .chart .trend { stroke-dashoffset: 0; }
-      .chart .area, .chart .point, .chart .note, .reveal { opacity: 1; transform: none; }
+      .reveal { opacity: 1; transform: none; }
     }
 
     @media (max-width: 760px) {
@@ -150,7 +152,7 @@
       .role { grid-template-columns: 1fr; gap: 8px; }
       .skills { grid-template-columns: 1fr; }
       section { padding: 72px 0; }
-      .chart .note { display: none; }
+      .rotator { min-height: 2.6em; }
     }
   </style>
 </head>
@@ -169,37 +171,23 @@
   </nav>
 
   <main id="top">
-    <!-- HERO: one name, one sentence, one chart. Nothing else competes for attention. -->
-    <header class="hero wrap">
-      <div class="eyebrow"><span class="dot"></span>Open to full-time analyst roles</div>
-      <h1 class="serif">Victoria<br><em>Olaleye</em></h1>
-      <p class="lede">I'm a business analyst who turns <strong>complex data into clear, simple stories</strong>, so the people making decisions can act with confidence.</p>
-      <div class="actions">
-        <a href="#experience" class="btn primary">See my work</a>
-        <!-- TODO: add her résumé as resume.pdf in this folder -->
-        <a href="resume.pdf" class="btn ghost">Download résumé</a>
+    <!-- HERO: soft moving gradient, data points that connect ("connecting the dots"), one greeting. -->
+    <header class="hero">
+      <canvas id="dots" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <div class="eyebrow"><span class="dot"></span>Open to full-time analyst roles</div>
+        <p class="hi">Hello, I'm</p>
+        <h1 class="serif">Victoria <em>Olaleye</em></h1>
+        <p class="rotator serif" aria-live="polite">I turn data into <span class="word" id="word">clear decisions</span></p>
+        <div class="actions">
+          <a href="#experience" class="btn primary">See my work</a>
+          <!-- TODO: add her résumé as resume.pdf in this folder -->
+          <a href="resume.pdf" class="btn ghost">Download résumé</a>
+        </div>
       </div>
-
-      <div class="chart" aria-hidden="true">
-        <svg viewBox="0 0 1000 200" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="var(--accent)" stop-opacity=".16" />
-              <stop offset="1" stop-color="var(--accent)" stop-opacity="0" />
-            </linearGradient>
-          </defs>
-          <line class="grid" x1="0" y1="199" x2="1000" y2="199" />
-          <line class="grid" x1="0" y1="100" x2="1000" y2="100" stroke-dasharray="2 6" />
-          <path class="area" d="M0,160 C80,150 120,170 200,140 S320,150 400,120 S520,135 600,95 S720,80 780,60 S900,45 1000,30 L1000,200 L0,200 Z" />
-          <path class="trend" d="M0,160 C80,150 120,170 200,140 S320,150 400,120 S520,135 600,95 S720,80 780,60 S900,45 1000,30" />
-          <circle class="point" cx="780" cy="60" r="6" />
-          <g class="note">
-            <line x1="780" y1="52" x2="780" y2="8" />
-            <text x="792" y="16">The insight</text>
-            <text x="792" y="34" class="sub">found in the noise</text>
-          </g>
-        </svg>
-      </div>
+      <a href="#about" class="scroll-cue" aria-label="Scroll to about">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+      </a>
     </header>
 
     <!-- ABOUT -->
@@ -360,6 +348,50 @@
       root.dataset.theme = dark ? 'light' : 'dark';
       try { localStorage.setItem('vo-theme', root.dataset.theme); } catch (e) {}
     });
+
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Rotating phrase under her name
+    const words = ['clear decisions', 'simple stories', 'forecasts you can trust', 'dashboards people use', 'insight, not noise'];
+    const wordEl = document.getElementById('word');
+    if (!calm) {
+      let w = 0;
+      setInterval(() => {
+        wordEl.classList.add('out');
+        setTimeout(() => { w = (w + 1) % words.length; wordEl.textContent = words[w]; wordEl.classList.remove('out'); }, 450);
+      }, 2800);
+    }
+
+    // Drifting data points that link up when close: "connecting the dots"
+    const cv = document.getElementById('dots'), ctx = cv.getContext('2d');
+    let pts = [], W = 0, H = 0, rgb = '122, 59, 105';
+    function size() {
+      const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+      W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+      const n = Math.round(Math.min(70, W * H / 16000));
+      pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H,
+        vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, r: Math.random() * 1.6 + .8 }));
+      rgb = getComputedStyle(root).getPropertyValue('--dots').trim() || rgb;
+    }
+    function frame() {
+      ctx.clearRect(0, 0, W, H);
+      const L = 130;
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        if (!calm) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; }
+        for (let j = i + 1; j < pts.length; j++) {
+          const q = pts[j], dx = p.x - q.x, dy = p.y - q.y, d = Math.hypot(dx, dy);
+          if (d < L) { ctx.strokeStyle = `rgba(${rgb}, ${0.22 * (1 - d / L)})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+        }
+        ctx.fillStyle = `rgba(${rgb}, .45)`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      }
+      if (!calm) requestAnimationFrame(frame);
+    }
+    size(); frame();
+    addEventListener('resize', () => { size(); if (calm) frame(); });
+    // Re-read the dot colour when the theme changes
+    new MutationObserver(() => { rgb = getComputedStyle(root).getPropertyValue('--dots').trim() || rgb; if (calm) frame(); })
+      .observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 
     // Reveal sections as they scroll into view
     const io = new IntersectionObserver((entries) => {
