@@ -46,26 +46,6 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "viu-meets",
-    title: "VIU Meets",
-    category: "Software",
-    date: "2026-03",
-    year: "2026",
-    role: "Systems architecture & development",
-    tagline: "Event discovery for the VIU community",
-    body: [
-      "VIU Meets is an event discovery platform for students at Vancouver Island University: one place to find out what's happening on campus and who's going.",
-      "I worked on it from the very first diagrams to a working proof of concept, handling both the structural planning and the build.",
-    ],
-    highlights: [
-      "Modelled the domain with class diagrams and system sequence diagrams to map how people actually use it",
-      "Designed the core technical architecture",
-      "Built a proof-of-concept database for the backend relationships and user data",
-    ],
-    stack: ["System design", "UML", "SQL"],
-    tint: "oklch(0.86 0.06 125)",
-  },
-  {
     slug: "employee-management-system",
     title: "Employee Management System",
     category: "Software",
@@ -117,33 +97,6 @@ export const projects: Project[] = [
     stack: ["C++17", "Data structures", "Algorithms", "Make"],
     links: [{ label: "Code", href: "https://github.com/Olavictor541/cpp_practice" }],
     tint: "oklch(0.88 0.04 150)",
-  },
-  {
-    slug: "portfolio",
-    title: "This website",
-    category: "Web",
-    date: "2026-11",
-    year: "2026",
-    role: "Design & development",
-    tagline: "My corner of the web",
-    images: [
-      { src: "work/portfolio.webp", caption: "The home page in light mode" },
-      { src: "work/portfolio-dark.webp", caption: "And in dark mode" },
-    ],
-    body: [
-      "I designed and built this site to keep my posts, projects and art in one place. It's a React and TypeScript app built with Vite and styled with Tailwind CSS.",
-      "Posts are plain Markdown files, so writing up a LeetCode problem or a project is as simple as adding a file. It has light and dark themes, works on phones, and deploys to GitHub Pages automatically whenever I push.",
-    ],
-    highlights: [
-      "Markdown-powered posts with syntax-highlighted code",
-      "Light and dark themes that follow your system setting",
-      "Automatic deploys with GitHub Actions",
-    ],
-    stack: ["React", "TypeScript", "Tailwind CSS", "Vite"],
-    links: [
-      { label: "Code", href: "https://github.com/Olavictor541/olaleyevictor" },
-    ],
-    tint: "oklch(0.9 0.04 70)",
   },
   {
     slug: "secure-auth-dashboard",
